@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The gate list now covers G0 to G9, all open; a test keeps the ten of them listed. Fabrication stays blocked.
 - README (eight languages) and architecture page regenerated from the shared sources.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
