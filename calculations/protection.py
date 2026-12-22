@@ -7,7 +7,9 @@
 
 This is a host model, not a design: every threshold comes from data/protection.json and none of them is an approved value for a real amplifier. The model
 turns a measured standing-wave ratio and a measured temperature into the share of the rated power that may be used. A reading that is missing, stale or
-not a number counts as unknown and allows no power; a trip stays latched until it is reset on purpose with readings back inside the reset limits.
+not a number counts as unknown and allows no power. A reading that no working sensor can give (a ratio below 1, a temperature outside the range of its
+sensor, a negative age) is not trusted either and latches, as a trip does: it is never clamped to the range. A latch stays until it is reset on purpose
+with readings back inside the reset limits.
 """
 from __future__ import annotations
 
@@ -22,6 +24,8 @@ OK = "ok"
 FOLDBACK = "foldback"
 TRIPPED = "tripped"
 UNKNOWN = "unknown"
+
+OUT_OF_RANGE = "a reading is outside the physical range of its sensor"
 
 
 def vswr_from_powers(forward_w: float, reflected_w: float) -> float:
@@ -65,6 +69,8 @@ class Config:
     temp_trip_c: float
     temp_reset_c: float
     stale_after_s: float
+    temp_valid_min_c: float
+    temp_valid_max_c: float
 
 
 def parse_config(raw: dict) -> Config:
@@ -81,6 +87,8 @@ def parse_config(raw: dict) -> Config:
             temp_trip_c=float(temp["trip"]),
             temp_reset_c=float(temp["reset_below"]),
             stale_after_s=float(raw["stale_after_s"]),
+            temp_valid_min_c=float(temp["valid_min"]),
+            temp_valid_max_c=float(temp["valid_max"]),
         )
     except (KeyError, TypeError, ValueError) as error:
         raise ValueError(f"protection model configuration is incomplete: {error}") from error
@@ -94,6 +102,9 @@ def parse_config(raw: dict) -> Config:
         raise ValueError("temperature limits must satisfy foldback start < foldback end <= trip")
     if not config.temp_reset_c <= config.temp_foldback_end_c:
         raise ValueError("the temperature reset limit cannot be above the end of the foldback")
+    if not (-math.inf < config.temp_valid_min_c < min(config.temp_foldback_start_c, config.temp_reset_c)
+            and config.temp_trip_c <= config.temp_valid_max_c < math.inf):
+        raise ValueError("the range of the temperature sensor must be finite and hold the foldback, reset and trip limits")
     return config
 
 
@@ -129,6 +140,13 @@ class ProtectionModel:
     def _decision(self, state: str, fraction: float, reason: str) -> Decision:
         return Decision(state, fraction, fraction * self.config.rated_power_w, reason)
 
+    def _impossible(self, sample: Sample) -> bool:
+        """True when a value that is there cannot come from a working sensor. A not-a-number compares false and is left to _usable."""
+        c = self.config
+        return ((sample.vswr is not None and sample.vswr < 1)
+                or (sample.temp_c is not None and (sample.temp_c < c.temp_valid_min_c or sample.temp_c > c.temp_valid_max_c))
+                or (sample.age_s is not None and sample.age_s < 0))
+
     def _usable(self, sample: Sample) -> bool:
         values = (sample.vswr, sample.temp_c, sample.age_s)
         if any(v is None or (isinstance(v, float) and math.isnan(v)) for v in values):
@@ -137,6 +155,9 @@ class ProtectionModel:
 
     def step(self, sample: Sample) -> Decision:
         if self._latched:
+            return self._decision(TRIPPED, 0.0, self._latched)
+        if self._impossible(sample):
+            self._latched = OUT_OF_RANGE
             return self._decision(TRIPPED, 0.0, self._latched)
         if not self._usable(sample):
             return self._decision(UNKNOWN, 0.0, "a reading is missing, stale or not a number")
@@ -155,10 +176,10 @@ class ProtectionModel:
         return self._decision(FOLDBACK, fraction, "power reduced by the standing-wave ratio or the temperature")
 
     def reset(self, sample: Sample) -> bool:
-        """Clear a latched trip, but only with usable readings below the reset limits."""
+        """Clear a latched trip, but only with usable and possible readings below the reset limits."""
         if not self._latched:
             return True
-        if not self._usable(sample):
+        if self._impossible(sample) or not self._usable(sample):
             return False
         assert sample.vswr is not None and sample.temp_c is not None
         if sample.vswr <= self.config.vswr_reset and sample.temp_c <= self.config.temp_reset_c:
