@@ -8,6 +8,12 @@ All notable changes to this project are documented here.
 
 - Host model of the standing-wave-ratio and temperature protection (`calculations/protection.py`): foldback of the allowed power, latched trips that need a deliberate reset, and unknown or stale readings that allow no power. Every limit is read from `data/protection.json` and none is an approved design value. Tests with fixed values.
 
+- Tests of the limits and failures of the protection model (`tests/test_protection_limits.py`): readings exactly on and just beside every limit, infinite and not-a-number readings, reset limits, and configuration files that are not objects or not JSON.
+
+### Fixed
+
+- A not-a-number power or return loss no longer gives a not-a-number standing-wave ratio, and a not-a-number power no longer gives a not-a-number level: all three are refused. A not-a-number rated power or stale limit in the protection configuration is refused.
+
 ### Changed
 
 - README (eight languages) and architecture page regenerated from the shared sources.
