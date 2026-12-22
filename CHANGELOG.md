@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The example standing-wave limits now trip at a reading of 1.86 (foldback from 1.3, reset at or below 1.5), so that a true ratio of 2 read through a coupler of limited directivity is not missed; before, the trip was at 3.5. Still example values, not approved ones.
 - The gate list now covers G0 to G9, all open; a test keeps the ten of them listed. Fabrication stays blocked.
 - README (eight languages) and architecture page regenerated from the shared sources.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.

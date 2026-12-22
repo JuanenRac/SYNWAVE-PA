@@ -13,11 +13,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "calculations"))
 import protection as p  # noqa: E402
 
-RAW = json.loads(p.DEFAULT_CONFIG.read_text(encoding="utf-8"))
+SHIPPED = json.loads(p.DEFAULT_CONFIG.read_text(encoding="utf-8"))
+# The arithmetic of the model is checked on round standing-wave limits of its own, so that tuning the shipped file does not move it.
+RAW = dict(SHIPPED, vswr={"foldback_start": 1.5, "foldback_end": 3.0, "trip": 3.5, "reset_below": 2.0})
 
 
 def model() -> p.ProtectionModel:
-    return p.ProtectionModel(p.load_config())
+    return p.ProtectionModel(p.parse_config(RAW))
 
 
 class ConversionTest(unittest.TestCase):
@@ -42,8 +44,14 @@ class ConversionTest(unittest.TestCase):
 class ConfigTest(unittest.TestCase):
     def test_shipped_values(self):
         c = p.load_config()
-        self.assertEqual((c.rated_power_w, c.vswr_foldback_start, c.vswr_foldback_end, c.vswr_trip, c.vswr_reset), (100.0, 1.5, 3.0, 3.5, 2.0))
+        self.assertEqual((c.rated_power_w, c.vswr_foldback_start, c.vswr_foldback_end, c.vswr_trip, c.vswr_reset), (100.0, 1.3, 1.86, 1.86, 1.5))
         self.assertEqual((c.temp_foldback_start_c, c.temp_foldback_end_c, c.temp_trip_c, c.temp_reset_c, c.stale_after_s), (70.0, 90.0, 95.0, 80.0, 2.0))
+
+    def test_the_shipped_file_trips_below_a_true_ratio_of_two(self):
+        # A coupler of limited directivity reads a true ratio of 2 as low as about 1.86.
+        for reading in (1.86, 2.0):
+            self.assertEqual(p.ProtectionModel(p.load_config()).step(p.Sample(reading, 40.0)).state, p.TRIPPED, reading)
+        self.assertEqual(p.ProtectionModel(p.load_config()).step(p.Sample(1.85, 40.0)).state, p.FOLDBACK)
 
     def test_rejects_disordered_limits(self):
         for path, value in (("vswr.foldback_start", 3.0), ("vswr.trip", 2.0), ("vswr.reset_below", 3.2),
