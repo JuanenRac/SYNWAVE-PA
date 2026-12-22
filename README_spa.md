@@ -62,7 +62,7 @@ Se alimenta de la salida RF de bajo nivel de la portadora. Los transistores son 
 
 ## 🔧 Qué hay hoy
 
-Carpetas de diseño vacías, un cálculo de decibelios y vatios con pruebas y una lista de puertas con todas abiertas.
+Carpetas de diseño vacías, un cálculo de decibelios y vatios con pruebas, un modelo en el ordenador de la protección por relación de onda estacionaria y temperatura (reducción de potencia, disparos enclavados, una lectura desconocida no permite potencia) con pruebas y una lista de puertas con todas abiertas.
 
 ## 📊 Estado del proyecto
 

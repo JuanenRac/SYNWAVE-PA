@@ -62,7 +62,7 @@ Gespeist wird sie vom HF-Kleinsignalausgang der Trägerplatine. Die Transistoren
 
 ## 🔧 Was heute vorhanden ist
 
-Leere Entwurfsordner, eine Dezibel-Watt-Berechnung mit Tests und eine Stufenliste mit ausschließlich offenen Stufen.
+Leere Entwurfsordner, eine Dezibel-Watt-Berechnung mit Tests, ein Rechnermodell des Schutzes bei Stehwellenverhältnis und Temperatur (Leistungsrücknahme, verriegelte Abschaltungen, unbekannte Messwerte erlauben keine Leistung) mit Tests und eine Stufenliste mit ausschließlich offenen Stufen.
 
 ## 📊 Projektstatus
 
