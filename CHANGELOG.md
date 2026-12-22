@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Readings that no working sensor can give (a standing-wave ratio below 1, a temperature outside the range of its sensor, a negative age) no longer give full power: the model allows none and latches until a deliberate reset. The temperature range is set in `data/protection.json` (`valid_min`, `valid_max`), placeholders like the other values. Regression tests in `tests/test_protection_limits.py`, in the host model only.
 - A not-a-number power or return loss no longer gives a not-a-number standing-wave ratio, and a not-a-number power no longer gives a not-a-number level: all three are refused. A not-a-number rated power or stale limit in the protection configuration is refused.
 
 ### Changed
@@ -20,10 +21,6 @@ All notable changes to this project are documented here.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
-
-### Known limitations
-
-- The protection model (`calculations/protection.py`) takes physically impossible readings as good ones and can allow full power with them: a standing-wave ratio below 1 (zero and negative values included), a temperature far below any real one (minus infinity included) and a negative reading age. Missing, stale and not-a-number readings are still refused.
 
 ## [0.0.1]
 

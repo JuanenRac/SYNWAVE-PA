@@ -135,6 +135,46 @@ class LimitValuesTest(unittest.TestCase):
         self.assertEqual((d.allowed_fraction, d.allowed_power_w), (0.5, 125.0))
 
 
+class ImpossibleReadingTest(unittest.TestCase):
+    """A dead or broken sensor must never give power."""
+
+    IMPOSSIBLE = (p.Sample(0.0, 40.0), p.Sample(0.999, 40.0), p.Sample(-math.inf, 40.0), p.Sample(1.2, -200.0),
+                  p.Sample(1.2, -40.001), p.Sample(1.2, 150.001), p.Sample(1.2, -math.inf), p.Sample(1.2, 40.0, age_s=-0.001),
+                  p.Sample(0.0, None), p.Sample(None, -200.0), p.Sample(1.2, -200.0, age_s=9.0))
+
+    def test_no_power_and_latched(self):
+        for sample in self.IMPOSSIBLE:
+            m = model()
+            d = m.step(sample)
+            self.assertEqual((d.state, d.allowed_fraction, d.allowed_power_w, d.reason), (p.TRIPPED, 0.0, 0.0, p.OUT_OF_RANGE), sample)
+            self.assertTrue(m.tripped, sample)
+            self.assertEqual(m.step(p.Sample(1.2, 40.0)).allowed_power_w, 0.0, sample)
+
+    def test_reset_refuses_an_impossible_reading(self):
+        for sample in self.IMPOSSIBLE:
+            m = model()
+            m.step(p.Sample(1.2, -200.0))
+            self.assertFalse(m.reset(sample), sample)
+            self.assertTrue(m.tripped, sample)
+        self.assertTrue(m.reset(p.Sample(1.2, 40.0)))
+        self.assertEqual(m.step(p.Sample(1.2, 40.0)).state, p.OK)
+
+    def test_the_edges_of_the_sensor_range_are_possible(self):
+        for sample in (p.Sample(1.0, -40.0), p.Sample(1.0, 20.0, age_s=0.0)):
+            self.assertEqual(model().step(sample).state, p.OK, sample)
+
+    def test_a_range_that_does_not_hold_the_limits_is_refused(self):
+        for key, value in (("valid_min", 70.0), ("valid_min", -math.inf), ("valid_max", 94.0), ("valid_max", math.inf), ("valid_max", math.nan)):
+            raw = copy.deepcopy(RAW)
+            raw["temperature_c"][key] = value
+            with self.assertRaises(ValueError, msg=(key, value)):
+                p.parse_config(raw)
+        raw = copy.deepcopy(RAW)
+        del raw["temperature_c"]["valid_min"]
+        with self.assertRaises(ValueError):
+            p.parse_config(raw)
+
+
 class ConfigurationFailureTest(unittest.TestCase):
     def broken(self, change):
         raw = copy.deepcopy(RAW)
