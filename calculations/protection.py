@@ -26,7 +26,7 @@ UNKNOWN = "unknown"
 
 def vswr_from_powers(forward_w: float, reflected_w: float) -> float:
     """Standing-wave ratio from the forward and the reflected power; infinite when everything comes back."""
-    if forward_w <= 0 or reflected_w < 0:
+    if not (0 < forward_w < math.inf and reflected_w >= 0):
         raise ValueError("the forward power must be above zero and the reflected power cannot be negative")
     gamma = math.sqrt(reflected_w / forward_w)
     if gamma >= 1:
@@ -36,7 +36,7 @@ def vswr_from_powers(forward_w: float, reflected_w: float) -> float:
 
 def vswr_from_return_loss(return_loss_db: float) -> float:
     """Standing-wave ratio from a return loss in decibels (a positive number)."""
-    if return_loss_db < 0:
+    if not return_loss_db >= 0:
         raise ValueError("a return loss cannot be negative")
     gamma = 10 ** (-return_loss_db / 20)
     if gamma >= 1:
@@ -84,7 +84,7 @@ def parse_config(raw: dict) -> Config:
         )
     except (KeyError, TypeError, ValueError) as error:
         raise ValueError(f"protection model configuration is incomplete: {error}") from error
-    if config.rated_power_w <= 0 or config.stale_after_s <= 0:
+    if not (config.rated_power_w > 0 and config.stale_after_s > 0):
         raise ValueError("the rated power and the stale limit must be above zero")
     if not 1 <= config.vswr_foldback_start < config.vswr_foldback_end <= config.vswr_trip:
         raise ValueError("standing-wave limits must satisfy 1 <= foldback start < foldback end <= trip")

@@ -14,6 +14,6 @@ def dbm_to_watts(dbm: float) -> float:
 
 
 def watts_to_dbm(watts: float) -> float:
-    if watts <= 0:
+    if not watts > 0:
         raise ValueError("a power level in dBm needs more than zero watts")
     return 10 * math.log10(watts * 1000)
