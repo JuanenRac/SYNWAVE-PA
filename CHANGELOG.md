@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Host model of the standing-wave-ratio and temperature protection (`calculations/protection.py`): foldback of the allowed power, latched trips that need a deliberate reset, and unknown or stale readings that allow no power. Every limit is read from `data/protection.json` and none is an approved design value. Tests with fixed values.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
