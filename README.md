@@ -62,7 +62,7 @@ It is fed by the low-level RF output of the carrier. Transistors are candidates,
 
 ## 🔧 What is here today
 
-Empty design folders, a decibel and watt calculation with tests, and a gate list with every gate open.
+Empty design folders, a decibel and watt calculation with tests, a host model of the standing-wave-ratio and temperature protection (foldback, latched trips, unknown readings allow no power) with tests, and a gate list with every gate open.
 
 ## 📊 Project status
 

@@ -62,7 +62,7 @@ SYNWAVE è un progetto di trasmettitore ed eccitatore digitale FM (87-108 MHz) e
 
 ## 🔧 Cosa c'è oggi
 
-Cartelle di progetto vuote, un calcolo decibel e watt con test e un elenco di fasi tutte aperte.
+Cartelle di progetto vuote, un calcolo decibel e watt con test, un modello su computer della protezione da rapporto d'onde stazionarie e temperatura (riduzione di potenza, interventi con blocco, una lettura sconosciuta non consente potenza) con test e un elenco di fasi tutte aperte.
 
 ## 📊 Stato del progetto
 
