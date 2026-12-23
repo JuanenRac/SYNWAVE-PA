@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.1] - Amplifier module and protection models
+
+- Repository skeleton: Design folders, decibel and watt calculation and gate list; tests.
+
 ### Added
 
 - Host models of the descriptor of an amplifier module and of which modules may work together (`calculations/modules.py`), and of the amplifier states from off to ready and muted, with RF only by an explicit authorization and latched faults (`calculations/sequence.py`). The setting of a reflected-power comparator for a coupler of limited directivity (`reflected_trip_setting_w`). Invented example figures; simulation only, with tests.
@@ -29,7 +33,3 @@ All notable changes to this project are documented here.
 ### Known limitations
 
 - The protection model (`calculations/protection.py`) takes physically impossible readings as good ones and can allow full power with them: a standing-wave ratio below 1 (zero and negative values included), a temperature far below any real one (minus infinity included) and a negative reading age. Missing, stale and not-a-number readings are still refused.
-
-## [0.0.1]
-
-- Repository skeleton: Design folders, decibel and watt calculation and gate list; tests.
