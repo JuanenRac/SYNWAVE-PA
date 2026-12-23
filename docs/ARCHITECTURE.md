@@ -8,6 +8,6 @@ Flow: RF output (low level) -> SYNWAVE-PA (FM and DAB stages) -> Antenna (throug
 
 ## Today
 
-Empty design folders, a decibel and watt calculation with tests, a host model of the standing-wave-ratio and temperature protection (foldback, latched trips, unknown readings allow no power) with tests, and a gate list with every gate open.
+Empty design folders, a decibel and watt calculation with tests, a host model of the standing-wave-ratio and temperature protection (foldback, latched trips, unknown readings allow no power) with tests, and a gate list with every gate open. There are also host models of the module descriptor, of the compatibility of a set of modules and of the amplifier states.
 
 ![Architecture](../images/architecture.svg)
