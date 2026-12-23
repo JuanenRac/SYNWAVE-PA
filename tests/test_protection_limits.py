@@ -16,11 +16,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "calculations"))
 import levels  # noqa: E402
 import protection as p  # noqa: E402
 
-RAW = json.loads(p.DEFAULT_CONFIG.read_text(encoding="utf-8"))
+SHIPPED = json.loads(p.DEFAULT_CONFIG.read_text(encoding="utf-8"))
+# The arithmetic of the model is checked on round numbers of its own, so that the shipped example does not move it.
+RAW = dict(SHIPPED, vswr={"foldback_start": 1.5, "foldback_end": 3.0, "trip": 3.5, "reset_below": 2.0})
 
 
 def model() -> p.ProtectionModel:
-    return p.ProtectionModel(p.load_config())
+    return p.ProtectionModel(p.parse_config(RAW))
 
 
 class NotANumberTest(unittest.TestCase):

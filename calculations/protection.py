@@ -10,15 +10,20 @@ turns a measured standing-wave ratio and a measured temperature into the share o
 not a number counts as unknown and allows no power. A reading that no working sensor can give (a ratio below 1, a temperature outside the range of its
 sensor, a negative age) is not trusted either and latches, as a trip does: it is never clamped to the range. A latch stays until it is reset on purpose
 with readings back inside the reset limits.
+
+The shipped file holds invented example values. A unit reads its own from a private file (operating_model); without it no power is allowed.
 """
 from __future__ import annotations
 
 import json
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_CONFIG = Path(__file__).resolve().parent.parent / "data" / "protection.json"
+# The limits of a unit: a file of the same shape, kept outside the repository.
+LIMITS_VARIABLE = "SYNWAVE_PA_LIMITS"
 
 OK = "ok"
 FOLDBACK = "foldback"
@@ -112,6 +117,17 @@ def load_config(path: Path = DEFAULT_CONFIG) -> Config:
     return parse_config(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
+def operating_model(path: str | Path | None = None) -> ProtectionModel:
+    """The model with the limits of this unit, from `path` or the file named by SYNWAVE_PA_LIMITS.
+
+    Without a file the model allows no power. A file that is there but wrong raises ValueError.
+    """
+    path = path or os.environ.get(LIMITS_VARIABLE)
+    if not path or not Path(path).is_file():
+        return ProtectionModel(None)
+    return ProtectionModel(load_config(Path(path)))
+
+
 @dataclass(frozen=True)
 class Sample:
     """One reading. None means that nothing was heard; age_s is how old the reading is."""
@@ -129,7 +145,7 @@ class Decision:
 
 
 class ProtectionModel:
-    def __init__(self, config: Config):
+    def __init__(self, config: Config | None):
         self.config = config
         self._latched = ""
 
@@ -138,7 +154,7 @@ class ProtectionModel:
         return bool(self._latched)
 
     def _decision(self, state: str, fraction: float, reason: str) -> Decision:
-        return Decision(state, fraction, fraction * self.config.rated_power_w, reason)
+        return Decision(state, fraction, fraction * self.config.rated_power_w if self.config else 0.0, reason)
 
     def _impossible(self, sample: Sample) -> bool:
         """True when a value that is there cannot come from a working sensor. A not-a-number compares false and is left to _usable."""
@@ -154,6 +170,8 @@ class ProtectionModel:
         return sample.age_s <= self.config.stale_after_s
 
     def step(self, sample: Sample) -> Decision:
+        if self.config is None:
+            return self._decision(UNKNOWN, 0.0, "no limits file is loaded")
         if self._latched:
             return self._decision(TRIPPED, 0.0, self._latched)
         if self._impossible(sample):
@@ -177,6 +195,8 @@ class ProtectionModel:
 
     def reset(self, sample: Sample) -> bool:
         """Clear a latched trip, but only with usable and possible readings below the reset limits."""
+        if self.config is None:
+            return False
         if not self._latched:
             return True
         if self._impossible(sample) or not self._usable(sample):

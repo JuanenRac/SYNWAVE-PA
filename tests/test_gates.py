@@ -18,6 +18,10 @@ class GatesTest(unittest.TestCase):
         self.assertFalse(status["fabrication_allowed"])
         self.assertEqual(problems(status), [])
 
+    def test_every_gate_from_g0_to_g9_is_listed_once(self):
+        status = json.loads(DATA.read_text(encoding="utf-8"))
+        self.assertEqual([gate["id"] for gate in status["gates"]], [f"G{n}" for n in range(10)])
+
     def test_an_open_gate_blocks_fabrication(self):
         status = {"gates": [{"id": "G0", "state": "open"}], "fabrication_allowed": True}
         self.assertTrue(problems(status))

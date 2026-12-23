@@ -1,11 +1,11 @@
 {
-  "model": "host model of the standing-wave and temperature protection; the values are placeholders for the model, not approved design values",
+  "model": "host model of the standing-wave and temperature protection; the values are invented examples, set low on purpose, and are not those of any unit; the limits of a unit are read from a private file",
   "rated_power_w": 100.0,
   "vswr": {
-    "foldback_start": 1.5,
-    "foldback_end": 3.0,
-    "trip": 3.5,
-    "reset_below": 2.0
+    "foldback_start": 1.11,
+    "foldback_end": 1.22,
+    "trip": 1.22,
+    "reset_below": 1.07
   },
   "temperature_c": {
     "foldback_start": 70.0,
