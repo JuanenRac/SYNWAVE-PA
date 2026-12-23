@@ -1,0 +1,4 @@
+{
+  "model": "invented example of the numbers of modules that a set may have; not those of any unit",
+  "allowed_module_counts": [1, 2, 5]
+}

@@ -53,6 +53,20 @@ def vswr_from_return_loss(return_loss_db: float) -> float:
     return (1 + gamma) / (1 - gamma)
 
 
+def reflected_trip_setting_w(forward_w: float, trip_vswr: float, directivity_db: float) -> float:
+    """Reflected power at which to set a comparator so that a standing-wave ratio of `trip_vswr` cannot pass unseen.
+
+    A coupler of limited directivity leaks part of the forward wave into the reflected port, and in the worst phase the two subtract: the port reads less
+    than what comes back. The setting is that lowest reading.
+    """
+    if not (0 < forward_w < math.inf and 1 < trip_vswr < math.inf and directivity_db > 0):
+        raise ValueError("the forward power, the trip ratio and the directivity must be possible values")
+    lowest = (trip_vswr - 1) / (trip_vswr + 1) - 10 ** (-directivity_db / 20)
+    if not lowest > 0:
+        raise ValueError("this directivity cannot tell that standing-wave ratio from a matched load")
+    return forward_w * lowest ** 2
+
+
 def _ramp(value: float, start: float, end: float) -> float:
     """1 up to start, 0 from end on, a straight line between."""
     if value <= start:

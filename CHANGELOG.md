@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Host models of the descriptor of an amplifier module and of which modules may work together (`calculations/modules.py`), and of the amplifier states from off to ready and muted, with RF only by an explicit authorization and latched faults (`calculations/sequence.py`). The setting of a reflected-power comparator for a coupler of limited directivity (`reflected_trip_setting_w`). Invented example figures; simulation only, with tests.
+
 - Host model of the standing-wave-ratio and temperature protection (`calculations/protection.py`): foldback of the allowed power, latched trips that need a deliberate reset, and unknown or stale readings that allow no power. Every limit is read from `data/protection.json` and none is an approved design value. Tests with fixed values.
 
 - Tests of the limits and failures of the protection model (`tests/test_protection_limits.py`): readings exactly on and just beside every limit, infinite and not-a-number readings, reset limits, and configuration files that are not objects or not JSON.
