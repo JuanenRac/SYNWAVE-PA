@@ -62,7 +62,7 @@ Se alimenta de la salida RF de bajo nivel de la portadora. Los transistores son 
 
 ## 🔧 Qué hay hoy
 
-Carpetas de diseño vacías, un cálculo de decibelios y vatios con pruebas, un modelo en el ordenador de la protección por relación de onda estacionaria y temperatura (reducción de potencia, disparos enclavados, una lectura desconocida no permite potencia) con pruebas y una lista de puertas con todas abiertas.
+Carpetas de diseño vacías, un cálculo de decibelios y vatios con pruebas, un modelo en el ordenador de la protección por relación de onda estacionaria y temperatura (reducción de potencia, disparos enclavados, una lectura desconocida no permite potencia) con pruebas y una lista de puertas con todas abiertas. Los límites de una unidad real se leen de un fichero privado; sin él, el modelo no permite potencia. Hay además modelos en el ordenador del descriptor de módulo, de qué módulos pueden trabajar juntos y de los estados del amplificador, con cifras de ejemplo inventadas.
 
 ## 📊 Estado del proyecto
 

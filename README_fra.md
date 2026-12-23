@@ -62,7 +62,7 @@ Il est alimenté par la sortie RF bas niveau de la carte porteuse. Les transisto
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Des dossiers de conception vides, un calcul décibels et watts avec des tests, un modèle sur ordinateur de la protection contre le rapport d'ondes stationnaires et la température (réduction de puissance, déclenchements verrouillés, une mesure inconnue n'autorise aucune puissance) avec des tests et une liste de jalons tous ouverts.
+Des dossiers de conception vides, un calcul décibels et watts avec des tests, un modèle sur ordinateur de la protection contre le rapport d'ondes stationnaires et la température (réduction de puissance, déclenchements verrouillés, une mesure inconnue n'autorise aucune puissance) avec des tests et une liste de jalons tous ouverts. Les limites d'une unité réelle sont lues dans un fichier privé ; sans lui, le modèle n'autorise aucune puissance. Il y a aussi des modèles sur ordinateur du descripteur de module, des modules pouvant fonctionner ensemble et des états de l'amplificateur, avec des valeurs d'exemple inventées.
 
 ## 📊 État du projet
 

@@ -62,7 +62,7 @@ O SYNWAVE é um projeto de emissor e excitador digital FM (87-108 MHz) e DAB (17
 
 ## 🔧 O que existe hoje
 
-Pastas de desenho vazias, um cálculo de decibéis e watts com testes, um modelo no computador da proteção por relação de ondas estacionárias e temperatura (redução de potência, disparos retidos, uma leitura desconhecida não permite potência) com testes e uma lista de fases todas em aberto.
+Pastas de desenho vazias, um cálculo de decibéis e watts com testes, um modelo no computador da proteção por relação de ondas estacionárias e temperatura (redução de potência, disparos retidos, uma leitura desconhecida não permite potência) com testes e uma lista de fases todas em aberto. Os limites de uma unidade real são lidos de um ficheiro privado; sem ele, o modelo não permite potência. Há ainda modelos no computador do descritor de módulo, dos módulos que podem trabalhar juntos e dos estados do amplificador, com valores de exemplo inventados.
 
 ## 📊 Estado do projeto
 

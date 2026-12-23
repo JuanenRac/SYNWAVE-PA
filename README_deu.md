@@ -62,7 +62,7 @@ Gespeist wird sie vom HF-Kleinsignalausgang der Trägerplatine. Die Transistoren
 
 ## 🔧 Was heute vorhanden ist
 
-Leere Entwurfsordner, eine Dezibel-Watt-Berechnung mit Tests, ein Rechnermodell des Schutzes bei Stehwellenverhältnis und Temperatur (Leistungsrücknahme, verriegelte Abschaltungen, unbekannte Messwerte erlauben keine Leistung) mit Tests und eine Stufenliste mit ausschließlich offenen Stufen.
+Leere Entwurfsordner, eine Dezibel-Watt-Berechnung mit Tests, ein Rechnermodell des Schutzes bei Stehwellenverhältnis und Temperatur (Leistungsrücknahme, verriegelte Abschaltungen, unbekannte Messwerte erlauben keine Leistung) mit Tests und eine Stufenliste mit ausschließlich offenen Stufen. Die Grenzwerte eines echten Geräts werden aus einer privaten Datei gelesen; ohne sie erlaubt das Modell keine Leistung. Dazu kommen Rechnermodelle des Moduldeskriptors, der zulässigen Modulkombinationen und der Verstärkerzustände, mit erfundenen Beispielwerten.
 
 ## 📊 Projektstatus
 
