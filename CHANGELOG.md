@@ -17,6 +17,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The limits of a unit are read from a private file outside the repository (`operating_model`, or the `SYNWAVE_PA_LIMITS` variable); without it no power is allowed. The standing-wave values in `data/protection.json` are now invented examples set low.
+- The gate list now covers G0 to G9, all open; a test keeps the ten of them listed. Fabrication stays blocked.
 - README (eight languages) and architecture page regenerated from the shared sources.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
