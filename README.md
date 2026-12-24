@@ -32,7 +32,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Honest status:** This repository is a skeleton. Nothing here is implemented beyond what is listed below, and nothing has run on real SYNWAVE hardware.
+**Honest status:** This repository is at an early stage. Only what is listed below is implemented, and nothing has run on real SYNWAVE hardware.
 
 ---
 
@@ -69,7 +69,7 @@ Empty design folders, a decibel and watt calculation with tests, a host model of
 
 | Item | State |
 |---|---|
-| Skeleton, tests and CI | 🟡 |
+| Structure, tests and CI | 🟡 |
 | Features | 💡 |
 | Validation on real hardware | 🔴 |
 
