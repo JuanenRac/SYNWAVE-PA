@@ -32,7 +32,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Estado real:** Este repositório é um esqueleto. Não há nada implementado além do indicado abaixo e nada foi executado em hardware real SYNWAVE.
+**Estado real:** Este repositório está numa fase inicial. Só está implementado o indicado abaixo e nada foi executado em hardware real SYNWAVE.
 
 ---
 
@@ -41,7 +41,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | | |
 |---|---|
 | Versão | `0.0.1` |
-| Maturidade | Esqueleto |
+| Maturidade | Fase inicial |
 | Tecnologia | KiCad, Python |
 | Destino | Módulos amplificadores |
 | Licença | CERN-OHL-S-2.0 |
@@ -69,7 +69,7 @@ Pastas de desenho vazias, um cálculo de decibéis e watts com testes, um modelo
 
 | Item | Estado |
 |---|---|
-| Esqueleto, testes e CI | 🟡 |
+| Estrutura, testes e CI | 🟡 |
 | Funcionalidades | 💡 |
 | Validação em hardware real | 🔴 |
 
