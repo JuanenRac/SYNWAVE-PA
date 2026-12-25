@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.2] - Up to date project information
+
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
 - Project manifest: `evidence` is now `simulator`, from `tests/test_protection.py` and `tests/test_modules_and_sequence.py` (the models of the amplifier protection and of its states fed with simulated values, `unittest`). The maturity does not change; nothing has run on hardware.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.

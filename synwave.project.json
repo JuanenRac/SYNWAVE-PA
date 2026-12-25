@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-PA",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "role": "FM and DAB amplifier, filter and thermal design",
   "stack": "KiCad, Python",
   "technologies": [
@@ -16,7 +16,7 @@
   "hardware_bound": true,
   "family": "Hardware",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.1",
+  "native_version": "0.0.2",
   "build": "python -m unittest discover -s tests",
   "notes": "Level calculations and host models of amplifier protection and states, with a gate list still open; design folders are empty. Nothing has run on SYNWAVE hardware."
 }
