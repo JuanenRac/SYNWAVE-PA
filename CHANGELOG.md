@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- CI: the CodeQL actions are updated to their current revision.
+
 ## [0.0.2] - Up to date project information
 
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
